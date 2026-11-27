@@ -13,11 +13,15 @@ h1 { font-size:20px; font-weight:600; margin-bottom:4px; }
 .section-header { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:14px; gap:10px; }
 .section-title { font-size:11px; color:#999; text-transform:uppercase; letter-spacing:0.08em; }
 .section-when { font-size:10px; color:#bbb; text-align:right; line-height:1.5; max-width:180px; }
-.indicator { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+.indicator { display:flex; align-items:center; gap:8px; margin-bottom:10px; }
 .ind-label { font-size:13px; color:#555; flex:1; min-width:0; }
 .ind-hint { font-size:10px; color:#bbb; display:block; }
-.ind-input { width:88px; padding:7px 10px; border:1.5px solid #e0e0e0; border-radius:8px; font-size:13px; text-align:right; outline:none; transition:border-color 0.15s; flex-shrink:0; }
+.ind-input { width:84px; padding:7px 10px; border:1.5px solid #e0e0e0; border-radius:8px; font-size:13px; text-align:right; outline:none; transition:border-color 0.15s; flex-shrink:0; background:#fff; }
 .ind-input:focus { border-color:#2563eb; }
+.ind-input.est { border-style:dashed; border-color:#f59e0b; background:#fffbeb; }
+.est-btn { width:26px; height:26px; flex-shrink:0; border-radius:7px; border:1.5px solid #e5e5e5; background:#fff; color:#ccc; font-size:12px; cursor:pointer; line-height:1; }
+.est-btn:hover { border-color:#f59e0b; color:#f59e0b; }
+.est-btn.on { background:#fef3c7; border-color:#f59e0b; color:#b45309; }
 .ind-badge { font-size:11px; font-family:monospace; padding:3px 8px; border-radius:12px; white-space:nowrap; min-width:52px; text-align:center; flex-shrink:0; }
 .green { background:#dcfce7; color:#15803d; }
 .yellow { background:#fef9c3; color:#a16207; }
@@ -25,9 +29,12 @@ h1 { font-size:20px; font-weight:600; margin-bottom:4px; }
 .gray { background:#f3f4f6; color:#6b7280; }
 .curva-tip { font-size:11px; color:#888; margin-top:-6px; margin-bottom:10px; padding-left:4px; font-style:italic; }
 .divider { height:1px; background:#f0f0f0; margin:14px 0 16px; }
+.legend { font-size:11px; color:#999; margin:-4px 0 14px; line-height:1.5; }
+.legend b { color:#b45309; font-weight:600; }
 .veredicto { border-radius:12px; padding:18px; margin-bottom:14px; display:none; }
 .ver-title { font-size:16px; font-weight:600; margin-bottom:8px; }
 .ver-desc { font-size:13px; line-height:1.6; }
+.ver-est { font-size:12px; margin-top:8px; color:#92400e; }
 .acciones { background:#fff; border-radius:12px; padding:18px; border:1px solid #e8e8e8; display:none; margin-bottom:14px; }
 .accion { display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-bottom:1px solid #f0f0f0; }
 .accion:last-child { border-bottom:none; }
@@ -36,44 +43,64 @@ h1 { font-size:20px; font-weight:600; margin-bottom:4px; }
 .accion-text strong { color:#1a1a1a; }
 .save-btn { width:100%; padding:10px; background:#2563eb; color:#fff; border:none; border-radius:8px; font-size:13px; font-weight:500; cursor:pointer; margin-top:12px; }
 .save-btn:hover { background:#1d4ed8; }
-/* SYNC BUTTONS */
+.btn-row { display:flex; gap:8px; }
+.ghost-btn { padding:10px 12px; background:#fff; color:#555; border:1.5px solid #e0e0e0; border-radius:8px; font-size:13px; cursor:pointer; margin-top:12px; white-space:nowrap; }
+.ghost-btn:hover { border-color:#2563eb; color:#2563eb; }
+/* SYNC */
 .sync-row { display:flex; gap:8px; margin-bottom:14px; }
 .sync-btn { flex:1; padding:10px; border-radius:8px; border:1.5px solid #e0e0e0; background:#fff; font-size:12px; font-weight:500; cursor:pointer; color:#555; display:flex; align-items:center; justify-content:center; gap:6px; transition:border-color 0.15s; }
 .sync-btn:hover { border-color:#2563eb; color:#2563eb; }
 .sync-btn.import { background:#f9fafb; }
+/* PENDIENTES */
+.pend-box { background:#fffbeb; border:1px solid #fde68a; border-radius:12px; padding:14px 16px; margin-bottom:14px; display:none; }
+.pend-title { font-size:12px; font-weight:600; color:#92400e; margin-bottom:6px; }
+.pend-item { font-size:12px; color:#92400e; padding:4px 0; cursor:pointer; }
+.pend-item:hover { text-decoration:underline; }
+/* MODO EDICIÓN */
+.mode-banner { font-size:12px; border-radius:8px; padding:8px 12px; margin-bottom:14px; }
+.mode-new { background:#f0f9ff; color:#0369a1; border:1px solid #bae6fd; }
+.mode-edit { background:#f5f3ff; color:#6d28d9; border:1px solid #ddd6fe; }
 /* HISTORIAL */
 .history-section { background:#fff; border-radius:12px; padding:18px; margin-bottom:14px; border:1px solid #e8e8e8; }
 .history-list { display:flex; flex-direction:column; gap:8px; margin-top:8px; }
 .history-card { border:1px solid #eee; border-radius:10px; padding:12px 14px; cursor:pointer; transition:border-color 0.15s; position:relative; }
 .history-card:hover { border-color:#2563eb; }
-.history-card-header { display:flex; align-items:center; gap:10px; padding-right:28px; }
+.history-card.active { border-color:#7c3aed; box-shadow:0 0 0 2px #ede9fe; }
+.history-card-header { display:flex; align-items:center; gap:8px; padding-right:28px; flex-wrap:wrap; }
 .history-fecha { font-size:12px; color:#888; font-family:monospace; min-width:60px; }
 .ciclo-pill { font-size:11px; padding:3px 9px; border-radius:10px; white-space:nowrap; font-weight:500; }
+.est-pill { font-size:10px; padding:2px 7px; border-radius:10px; background:#fef3c7; color:#b45309; white-space:nowrap; }
 .history-metrics { display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }
 .metric-chip { font-size:10px; font-family:monospace; padding:2px 7px; border-radius:6px; background:#f5f5f0; color:#666; }
+.metric-chip.est { background:#fef3c7; color:#b45309; }
 .history-card-del { position:absolute; top:10px; right:10px; font-size:12px; color:#ddd; background:none; border:none; cursor:pointer; padding:2px 5px; }
 .history-card-del:hover { color:#e55; }
 /* MODAL */
 .modal-overlay { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.4); z-index:100; align-items:flex-end; justify-content:center; }
 .modal-overlay.open { display:flex; }
 .modal { background:#fff; border-radius:16px 16px 0 0; padding:24px 20px; width:100%; max-width:600px; max-height:85vh; overflow-y:auto; }
-.modal-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+.modal-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; gap:10px; }
 .modal-title { font-size:16px; font-weight:600; }
+.modal-head-right { display:flex; align-items:center; gap:6px; }
+.modal-edit { font-size:12px; padding:6px 12px; border-radius:8px; border:1.5px solid #ddd6fe; background:#f5f3ff; color:#6d28d9; cursor:pointer; font-weight:500; }
+.modal-edit:hover { border-color:#7c3aed; }
 .modal-close { font-size:20px; color:#bbb; background:none; border:none; cursor:pointer; padding:4px 8px; }
 .modal-ciclo { font-size:13px; padding:6px 12px; border-radius:8px; display:inline-block; margin-bottom:16px; font-weight:500; }
 .modal-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:16px; }
 .modal-item { background:#f9f9f7; border-radius:8px; padding:10px 12px; }
+.modal-item.est { background:#fffbeb; border:1px dashed #f59e0b; }
 .modal-item-label { font-size:10px; color:#999; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:4px; }
 .modal-item-value { font-size:15px; font-weight:500; font-family:monospace; }
 .modal-acciones { border-top:1px solid #f0f0f0; padding-top:14px; }
 .modal-accion { display:flex; gap:10px; padding:8px 0; border-bottom:1px solid #f5f5f5; font-size:12px; color:#555; line-height:1.5; }
 .modal-accion:last-child { border-bottom:none; }
+.modal-meta { font-size:11px; color:#bbb; margin-top:12px; }
 /* OTROS */
 .fecha-row { display:flex; align-items:center; gap:10px; margin-bottom:6px; flex-wrap:wrap; }
 .fecha-row label { font-size:12px; color:#888; }
 .fecha-input { padding:6px 10px; border:1.5px solid #e0e0e0; border-radius:8px; font-size:12px; color:#555; outline:none; }
-.fecha-hint { font-size:11px; color:#bbb; margin-bottom:16px; }
-.tip-box { background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:10px 14px; margin-bottom:16px; font-size:12px; color:#92400e; line-height:1.6; }
+.fecha-hint { font-size:11px; color:#bbb; margin-bottom:12px; }
+.tip-box { background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:10px 14px; margin-bottom:12px; font-size:12px; color:#92400e; line-height:1.6; }
 .empty-history { font-size:12px; color:#bbb; padding:12px 0; }
 footer { margin-top:20px; font-size:11px; color:#bbb; text-align:center; }
 #import-input { display:none; }
@@ -86,38 +113,48 @@ footer { margin-top:20px; font-size:11px; color:#bbb; text-align:center; }
 <h1>Monitor Macro</h1>
 <p class="sub">Rellena el primer lunes de cada mes → diagnóstico del ciclo + qué hacer</p>
 
-<!-- SYNC BUTTONS -->
 <div class="sync-row">
   <button class="sync-btn" onclick="exportarHistorial()">⬇️ Exportar historial</button>
   <button class="sync-btn import" onclick="document.getElementById('import-input').click()">⬆️ Importar historial</button>
   <input type="file" id="import-input" accept=".json" onchange="importarHistorial(event)">
 </div>
 
+<!-- PENDIENTES DE CONFIRMAR -->
+<div class="pend-box" id="pend-box">
+  <div class="pend-title">⏳ Datos estimados pendientes de confirmar</div>
+  <div id="pend-list"></div>
+</div>
+
 <!-- FORMULARIO -->
-<div class="section">
+<div class="section" id="form-section">
   <div class="fecha-row">
     <label>Mes de referencia:</label>
     <input type="month" id="fecha" class="fecha-input">
   </div>
-  <p class="fecha-hint">💡 El mes que estás analizando — normalmente el mes anterior al actual</p>
+  <p class="fecha-hint">💡 El mes que estás analizando. Si ya está guardado, se carga para editarlo.</p>
+  <div id="mode-banner" class="mode-banner mode-new">Mes nuevo</div>
   <div class="tip-box" id="timing-tip">Selecciona el mes de referencia para ver cuándo están disponibles cada dato.</div>
+  <p class="legend">Pulsa <b>~</b> junto a un dato para marcarlo como <b>estimado</b> (aún no publicado). Cuando salga el dato oficial, vuelve al mes, corrígelo y desmarca.</p>
 
   <div class="section-header">
     <div class="section-title">Actividad económica</div>
     <div class="section-when" id="when-macro">Disponible: primeros 10 días del mes siguiente</div>
   </div>
   <div class="indicator">
-    <span class="ind-label">PMI Manufacturero EEUU<span class="ind-hint">tradingeconomics.com → US Manufacturing PMI</span></span>
+    <span class="ind-label">PMI Manufacturero EEUU (ISM)<span class="ind-hint">tradingeconomics.com → ISM Manufacturing PMI</span></span>
+    <button class="est-btn" data-key="pmiMan" title="Marcar como estimado">~</button>
     <input type="number" id="pmi-man" class="ind-input" placeholder="54" step="0.1" oninput="calc()">
     <span id="b-pmi-man" class="ind-badge gray">—</span>
   </div>
   <div class="indicator">
-    <span class="ind-label">PMI Servicios EEUU<span class="ind-hint">tradingeconomics.com → US Services PMI</span></span>
+    <span class="ind-label">PMI Servicios EEUU (ISM)<span class="ind-hint">tradingeconomics.com → ISM Services PMI</span></span>
+    <button class="est-btn" data-key="pmiSer" title="Marcar como estimado">~</button>
     <input type="number" id="pmi-ser" class="ind-input" placeholder="53" step="0.1" oninput="calc()">
     <span id="b-pmi-ser" class="ind-badge gray">—</span>
   </div>
   <div class="indicator">
     <span class="ind-label">Paro EEUU (%)<span class="ind-hint">tradingeconomics.com → US Unemployment Rate</span></span>
+    <button class="est-btn" data-key="paro" title="Marcar como estimado">~</button>
     <input type="number" id="paro" class="ind-input" placeholder="4.2" step="0.1" oninput="calc()">
     <span id="b-paro" class="ind-badge gray">—</span>
   </div>
@@ -128,12 +165,20 @@ footer { margin-top:20px; font-size:11px; color:#bbb; text-align:center; }
     <div class="section-when" id="when-precios">Disponible: días 10-15 del mes siguiente</div>
   </div>
   <div class="indicator">
-    <span class="ind-label">Inflación EEUU — IPC (%)<span class="ind-hint">tradingeconomics.com → US Inflation Rate</span></span>
+    <span class="ind-label">Inflación EEUU — IPC general (%)<span class="ind-hint">tradingeconomics.com → US Inflation Rate</span></span>
+    <button class="est-btn" data-key="inflacion" title="Marcar como estimado">~</button>
     <input type="number" id="inflacion" class="ind-input" placeholder="3.5" step="0.1" oninput="calc()">
     <span id="b-inflacion" class="ind-badge gray">—</span>
   </div>
   <div class="indicator">
-    <span class="ind-label">Curva tipos 10Y−2Y (%)<span class="ind-hint">fred.stlouisfed.org → busca "T10Y2Y"</span></span>
+    <span class="ind-label">IPC subyacente (%) — informativo<span class="ind-hint">tradingeconomics.com → US Core Inflation Rate</span></span>
+    <button class="est-btn" data-key="core" title="Marcar como estimado">~</button>
+    <input type="number" id="core" class="ind-input" placeholder="2.6" step="0.1" oninput="calc()">
+    <span id="b-core" class="ind-badge gray">—</span>
+  </div>
+  <div class="indicator">
+    <span class="ind-label">Curva tipos 10Y−2Y (%)<span class="ind-hint">fred.stlouisfed.org → busca "T10Y2Y" (último día hábil)</span></span>
+    <button class="est-btn" data-key="curva" title="Marcar como estimado">~</button>
     <input type="number" id="curva" class="ind-input" placeholder="0.35" step="0.01" oninput="calc()">
     <span id="b-curva" class="ind-badge gray">—</span>
   </div>
@@ -146,53 +191,60 @@ footer { margin-top:20px; font-size:11px; color:#bbb; text-align:center; }
   </div>
   <div class="indicator">
     <span class="ind-label">VIX — índice del miedo<span class="ind-hint">investing.com → S&P 500 VIX</span></span>
-    <input type="number" id="vix" class="ind-input" placeholder="17" step="0.1" oninput="calc()">
+    <button class="est-btn" data-key="vix" title="Marcar como estimado">~</button>
+    <input type="number" id="vix" class="ind-input" placeholder="17" step="0.01" oninput="calc()">
     <span id="b-vix" class="ind-badge gray">—</span>
   </div>
   <div class="indicator">
-    <span class="ind-label">IWDA.AS precio (€)<span class="ind-hint">Google Finance → busca "IWDA" Euronext</span></span>
+    <span class="ind-label">IWDA.AS cierre (€)<span class="ind-hint">Google Finance → busca "IWDA" Euronext</span></span>
+    <button class="est-btn" data-key="iwda" title="Marcar como estimado">~</button>
     <input type="number" id="iwda" class="ind-input" placeholder="125" step="0.01" oninput="calc()">
     <span id="b-iwda" class="ind-badge gray">—</span>
   </div>
   <div class="indicator">
     <span class="ind-label">IWDA.AS máximo 52 semanas (€)<span class="ind-hint">Google Finance → IWDA → "52-week high"</span></span>
+    <button class="est-btn" data-key="iwdaMax" title="Marcar como estimado">~</button>
     <input type="number" id="iwda-max" class="ind-input" placeholder="125" step="0.01" oninput="calc()">
     <span id="b-iwda-drop" class="ind-badge gray">—</span>
   </div>
   <div class="indicator">
-    <span class="ind-label">Brent petróleo (USD)<span class="ind-hint">investing.com → Crude Oil Brent</span></span>
+    <span class="ind-label">Brent petróleo (USD)<span class="ind-hint">investing.com → Crude Oil Brent (contrato activo)</span></span>
+    <button class="est-btn" data-key="brent" title="Marcar como estimado">~</button>
     <input type="number" id="brent" class="ind-input" placeholder="85" step="0.1" oninput="calc()">
     <span id="b-brent" class="ind-badge gray">—</span>
   </div>
 </div>
 
-<!-- VEREDICTO -->
 <div id="veredicto-box" class="veredicto">
   <div id="ver-ciclo" class="ver-title">—</div>
   <div id="ver-desc" class="ver-desc"></div>
+  <div id="ver-est" class="ver-est"></div>
 </div>
 
-<!-- ACCIONES -->
 <div class="acciones" id="acciones-box">
   <div class="section-title">Qué hacer este mes</div>
   <div id="acciones-list"></div>
-  <button class="save-btn" onclick="guardarMes()">💾 Guardar en historial</button>
+  <div class="btn-row">
+    <button class="save-btn" id="save-btn" onclick="guardarMes()">💾 Guardar en historial</button>
+    <button class="ghost-btn" onclick="limpiarFormulario()">Vaciar</button>
+  </div>
 </div>
 
-<!-- HISTORIAL -->
 <div class="history-section">
-  <div class="section-title">Historial — pulsa un mes para ver el detalle</div>
+  <div class="section-title">Historial — pulsa un mes para ver el detalle o editarlo</div>
   <div class="history-list" id="history-list">
     <p class="empty-history">Sin datos guardados — rellena y pulsa Guardar</p>
   </div>
 </div>
 
-<!-- MODAL -->
 <div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
   <div class="modal" id="modal">
     <div class="modal-header">
       <div class="modal-title" id="modal-fecha">—</div>
-      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-head-right">
+        <button class="modal-edit" id="modal-edit">✏️ Editar</button>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
     </div>
     <div id="modal-ciclo-pill" class="modal-ciclo">—</div>
     <div class="modal-grid" id="modal-grid"></div>
@@ -200,58 +252,91 @@ footer { margin-top:20px; font-size:11px; color:#bbb; text-align:center; }
       <div class="section-title" style="margin-bottom:10px;">Acciones de ese mes</div>
       <div id="modal-acciones"></div>
     </div>
+    <div class="modal-meta" id="modal-meta"></div>
   </div>
 </div>
 
-<!-- TOAST -->
 <div class="toast" id="toast"></div>
 
 <footer>Monitor personal · No constituye asesoramiento financiero regulado</footer>
 
 <script>
 const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-const STORAGE_KEY = 'macro-v3';
+const STORAGE_KEY = 'macro-v3'; // misma clave que la versión anterior: tu historial se conserva
 
-const today = new Date();
-const defaultDate = new Date(today.getFullYear(), today.getMonth() - 1, 1);
-document.getElementById('fecha').value = defaultDate.toISOString().slice(0,7);
-updateTiming();
-document.getElementById('fecha').addEventListener('change', updateTiming);
+// Campos: clave en datos ↔ id del input
+const FIELDS = [
+  {key:'pmiMan',   id:'pmi-man',   label:'PMI Manufacturero', fmt:v=>v},
+  {key:'pmiSer',   id:'pmi-ser',   label:'PMI Servicios',     fmt:v=>v},
+  {key:'paro',     id:'paro',      label:'Paro EEUU',         fmt:v=>v+'%'},
+  {key:'inflacion',id:'inflacion', label:'IPC general',       fmt:v=>v+'%'},
+  {key:'core',     id:'core',      label:'IPC subyacente',    fmt:v=>v+'%'},
+  {key:'curva',    id:'curva',     label:'Curva 10Y−2Y',      fmt:v=>(v>=0?'+':'')+Number(v).toFixed(2)+'%'},
+  {key:'vix',      id:'vix',       label:'VIX',               fmt:v=>v},
+  {key:'iwda',     id:'iwda',      label:'IWDA cierre',       fmt:v=>Number(v).toFixed(2)+'€'},
+  {key:'iwdaMax',  id:'iwda-max',  label:'IWDA máx. 52s',     fmt:v=>Number(v).toFixed(2)+'€'},
+  {key:'brent',    id:'brent',     label:'Brent',             fmt:v=>v+' USD'},
+];
+const LABEL = Object.fromEntries(FIELDS.map(f=>[f.key,f.label]));
 
+let estState = {};          // campos marcados como estimados en el formulario
+let lastCalc = null;        // último cálculo del formulario
+
+// ---------- utilidades ----------
+function $(id){ return document.getElementById(id); }
 function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg; t.classList.add('show');
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
   setTimeout(() => t.classList.remove('show'), 2500);
 }
+function num(v){ return (v===null||v===undefined||v==='') ? NaN : parseFloat(v); }
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function badge(el, text, color) { el.textContent = text; el.className = 'ind-badge ' + color; }
+function resetBadge(id){ badge($(id),'—','gray'); }
+function fechaLabel(f){ const [y,m]=f.split('-').map(Number); return MESES[m-1]+' '+y; }
 
+// ---------- almacenamiento ----------
+function getHistorial() {
+  try { const h = JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]'); return Array.isArray(h)?h:[]; }
+  catch(e){ return []; }
+}
+function setHistorial(h) {
+  h.sort((a,b)=>b.fecha.localeCompare(a.fecha));
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(h.slice(0,60)));
+}
+function findEntry(fecha){ return getHistorial().find(x=>x.fecha===fecha); }
+function estKeys(e){ return Object.keys((e&&e.est)||{}).filter(k=>e.est[k]); }
+
+// ---------- calendario de publicación ----------
 function updateTiming() {
-  const val = document.getElementById('fecha').value;
+  const val = $('fecha').value;
   if (!val) return;
   const [year, month] = val.split('-').map(Number);
   const mesRef = MESES[month-1];
   const mesSig = MESES[month % 12];
   const anioSig = month === 12 ? year+1 : year;
-  document.getElementById('when-macro').textContent = 'Disponible: 1-10 ' + mesSig + ' ' + anioSig;
-  document.getElementById('when-precios').textContent = 'Disponible: 10-15 ' + mesSig + ' ' + anioSig;
-  document.getElementById('when-mercado').textContent = 'Tomar: último día hábil de ' + mesRef + ' ' + year;
+  $('when-macro').textContent = 'Disponible: 1-10 ' + mesSig + ' ' + anioSig;
+  $('when-precios').textContent = 'Disponible: 10-15 ' + mesSig + ' ' + anioSig;
+  $('when-mercado').textContent = 'Tomar: último día hábil de ' + mesRef + ' ' + year;
   const now = new Date();
   const currentMonth = new Date(now.getFullYear(), now.getMonth(), 1);
   const refDate = new Date(year, month-1, 1);
+  const nextMonth = new Date(year, month, 1);
+  const dia = now.getDate();
   let tip = '';
   if (refDate.getTime() === currentMonth.getTime()) {
-    tip = '⚠️ Mes en curso (' + mesRef + '): PMI definitivo, IPC y paro aún no cerrados. Puedes entrar ya VIX, IWDA y Brent.';
+    tip = '⚠️ Mes en curso (' + mesRef + '): PMI, paro e IPC aún no publicados → si los rellenas, márcalos como estimados (~). VIX, IWDA y Brent: toma el cierre del último día hábil.';
+  } else if (nextMonth.getTime() === currentMonth.getTime() && dia < 15) {
+    const faltan = dia < 10 ? 'PMI, paro e IPC' : 'el IPC';
+    tip = '⏳ ' + mesRef + ' ' + year + ': puede que ' + faltan + ' aún no estén publicados. Si los estimas, márcalos con ~ y vuelve a corregirlos.';
   } else if (refDate < currentMonth) {
-    tip = '✅ ' + mesRef + ' ' + year + ': todos los datos disponibles. Puedes rellenar el cuadro completo.';
+    tip = '✅ ' + mesRef + ' ' + year + ': todos los datos deberían estar publicados.';
   } else {
     tip = '⏳ Mes futuro — datos no disponibles aún.';
   }
-  document.getElementById('timing-tip').textContent = tip;
+  $('timing-tip').textContent = tip;
 }
 
-let lastCiclo = '', lastData = {}, lastAcciones = [];
-
-function badge(el, text, color) { el.textContent = text; el.className = 'ind-badge ' + color; }
-
+// ---------- diagnóstico ----------
 function diagnostico(pmiMan, pmiSer, paro, inflacion, curva, vix, iwdaDrop) {
   const pmiAvg = (!isNaN(pmiMan) && !isNaN(pmiSer)) ? (pmiMan+pmiSer)/2 : !isNaN(pmiMan) ? pmiMan : !isNaN(pmiSer) ? pmiSer : 52;
   const curvaVal = !isNaN(curva) ? curva : 0.5;
@@ -302,6 +387,15 @@ function diagnostico(pmiMan, pmiSer, paro, inflacion, curva, vix, iwdaDrop) {
   return { ciclo, desc, color, acciones };
 }
 
+// Recalcula siempre desde los datos guardados (así una corrección cambia el diagnóstico)
+function evaluar(d) {
+  const iwda=num(d.iwda), iwdaMax=num(d.iwdaMax);
+  const iwdaDrop=(!isNaN(iwda)&&!isNaN(iwdaMax)&&iwdaMax>0)?(iwda-iwdaMax)/iwdaMax*100:NaN;
+  const r = diagnostico(num(d.pmiMan),num(d.pmiSer),num(d.paro),num(d.inflacion),num(d.curva),num(d.vix),iwdaDrop);
+  r.iwdaDrop = iwdaDrop;
+  return r;
+}
+
 function cicloColor(c) {
   if (c.includes('Recesión')) return {bg:'#fee2e2',color:'#b91c1c'};
   if (c.includes('tardía')) return {bg:'#fef9c3',color:'#a16207'};
@@ -309,76 +403,136 @@ function cicloColor(c) {
   return {bg:'#dbeafe',color:'#1d4ed8'};
 }
 
-function calc() {
-  const pmiMan=parseFloat(document.getElementById('pmi-man').value);
-  const pmiSer=parseFloat(document.getElementById('pmi-ser').value);
-  const paro=parseFloat(document.getElementById('paro').value);
-  const inflacion=parseFloat(document.getElementById('inflacion').value);
-  const curva=parseFloat(document.getElementById('curva').value);
-  const vix=parseFloat(document.getElementById('vix').value);
-  const iwda=parseFloat(document.getElementById('iwda').value);
-  const iwdaMax=parseFloat(document.getElementById('iwda-max').value);
-  const brent=parseFloat(document.getElementById('brent').value);
-  let filled=0;
-  if(!isNaN(pmiMan)){filled++;badge(document.getElementById('b-pmi-man'),pmiMan+(pmiMan>52?' ✓':pmiMan>=50?' →':' ↓'),pmiMan>52?'green':pmiMan>=50?'yellow':'red');}
-  if(!isNaN(pmiSer)){filled++;badge(document.getElementById('b-pmi-ser'),pmiSer+(pmiSer>52?' ✓':pmiSer>=50?' →':' ↓'),pmiSer>52?'green':pmiSer>=50?'yellow':'red');}
-  if(!isNaN(paro)){filled++;badge(document.getElementById('b-paro'),paro+'% '+(paro<4.5?'✓':paro<5.5?'→':'↑'),paro<4.5?'green':paro<5.5?'yellow':'red');}
-  if(!isNaN(inflacion)){filled++;badge(document.getElementById('b-inflacion'),inflacion+'% '+(inflacion<=2.5?'✓':inflacion<=3.5?'⚠':'↑'),inflacion<=2.5?'green':inflacion<=3.5?'yellow':'red');}
-  if(!isNaN(curva)){filled++;const tip=document.getElementById('curva-tip');if(curva>0.2){badge(document.getElementById('b-curva'),'+'+curva.toFixed(2)+'%','green');tip.textContent='→ Normal: sin señal de recesión';tip.style.color='#15803d';}else if(curva>=-0.2){badge(document.getElementById('b-curva'),curva.toFixed(2)+'%','yellow');tip.textContent='→ Plana: vigilar si se mantiene';tip.style.color='#a16207';}else{badge(document.getElementById('b-curva'),curva.toFixed(2)+'% ⚠','red');tip.textContent='→ Invertida: posible recesión en 12-18 meses';tip.style.color='#b91c1c';}}
-  if(!isNaN(vix)){filled++;badge(document.getElementById('b-vix'),vix+(vix<20?' ✓':vix<30?' ⚠':' !!'),vix<20?'green':vix<30?'yellow':'red');}
-  if(!isNaN(iwda)){badge(document.getElementById('b-iwda'),iwda.toFixed(2)+'€','gray');}
-  const iwdaDrop=(!isNaN(iwda)&&!isNaN(iwdaMax)&&iwdaMax>0)?(iwda-iwdaMax)/iwdaMax*100:NaN;
-  if(!isNaN(iwdaDrop)){filled++;const d=parseFloat(iwdaDrop.toFixed(1));badge(document.getElementById('b-iwda-drop'),d.toFixed(1)+'%'+(d>=-3?'':d>=-8?' ⚡':' BUY'),d>=-3?'green':d>=-8?'yellow':'red');}
-  if(!isNaN(brent)){filled++;badge(document.getElementById('b-brent'),brent+(brent<85?' ✓':brent<100?' ⚠':' ↑'),brent<85?'green':brent<100?'yellow':'red');}
-  if(filled<4)return;
-  document.getElementById('veredicto-box').style.display='block';
-  document.getElementById('acciones-box').style.display='block';
-  const {ciclo,desc,color,acciones}=diagnostico(pmiMan,pmiSer,paro,inflacion,curva,vix,iwdaDrop);
-  lastCiclo=ciclo; lastData={pmiMan,pmiSer,paro,inflacion,curva,vix,iwda,iwdaMax,brent,iwdaDrop}; lastAcciones=acciones;
-  document.getElementById('ver-ciclo').textContent=ciclo;
-  document.getElementById('ver-desc').textContent=desc;
-  document.getElementById('veredicto-box').style.background=color;
-  document.getElementById('acciones-list').innerHTML=acciones.map(a=>`<div class="accion"><span class="accion-num">${a.e}</span><span class="accion-text">${a.t}</span></div>`).join('');
+// ---------- formulario ----------
+function readForm() {
+  const d = {};
+  FIELDS.forEach(f=>{ const v=parseFloat($(f.id).value); d[f.key]=isNaN(v)?null:v; });
+  return d;
 }
 
-function getHistorial() { return JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]'); }
-function setHistorial(h) { localStorage.setItem(STORAGE_KEY, JSON.stringify(h.slice(0,36))); }
+function calc() {
+  const d = readForm();
+  const v = k => d[k]===null?NaN:d[k];
+  let filled=0;
+  const pmiMan=v('pmiMan'), pmiSer=v('pmiSer'), paro=v('paro'), inflacion=v('inflacion'), core=v('core'),
+        curva=v('curva'), vix=v('vix'), iwda=v('iwda'), iwdaMax=v('iwdaMax'), brent=v('brent');
+
+  if(!isNaN(pmiMan)){filled++;badge($('b-pmi-man'),pmiMan+(pmiMan>52?' ✓':pmiMan>=50?' →':' ↓'),pmiMan>52?'green':pmiMan>=50?'yellow':'red');} else resetBadge('b-pmi-man');
+  if(!isNaN(pmiSer)){filled++;badge($('b-pmi-ser'),pmiSer+(pmiSer>52?' ✓':pmiSer>=50?' →':' ↓'),pmiSer>52?'green':pmiSer>=50?'yellow':'red');} else resetBadge('b-pmi-ser');
+  if(!isNaN(paro)){filled++;badge($('b-paro'),paro+'% '+(paro<4.5?'✓':paro<5.5?'→':'↑'),paro<4.5?'green':paro<5.5?'yellow':'red');} else resetBadge('b-paro');
+  if(!isNaN(inflacion)){filled++;badge($('b-inflacion'),inflacion+'% '+(inflacion<=2.5?'✓':inflacion<=3.5?'⚠':'↑'),inflacion<=2.5?'green':inflacion<=3.5?'yellow':'red');} else resetBadge('b-inflacion');
+  if(!isNaN(core)){badge($('b-core'),core+'% '+(core<=2.5?'✓':core<=3.5?'⚠':'↑'),core<=2.5?'green':core<=3.5?'yellow':'red');} else resetBadge('b-core');
+  const tip=$('curva-tip');
+  if(!isNaN(curva)){filled++;
+    if(curva>0.2){badge($('b-curva'),'+'+curva.toFixed(2)+'%','green');tip.textContent='→ Normal: sin señal de recesión';tip.style.color='#15803d';}
+    else if(curva>=-0.2){badge($('b-curva'),curva.toFixed(2)+'%','yellow');tip.textContent='→ Plana: vigilar si se mantiene';tip.style.color='#a16207';}
+    else{badge($('b-curva'),curva.toFixed(2)+'% ⚠','red');tip.textContent='→ Invertida: posible recesión en 12-18 meses';tip.style.color='#b91c1c';}
+  } else { resetBadge('b-curva'); tip.textContent=''; }
+  if(!isNaN(vix)){filled++;badge($('b-vix'),vix+(vix<20?' ✓':vix<30?' ⚠':' !!'),vix<20?'green':vix<30?'yellow':'red');} else resetBadge('b-vix');
+  if(!isNaN(iwda)){badge($('b-iwda'),iwda.toFixed(2)+'€','gray');} else resetBadge('b-iwda');
+  const iwdaDrop=(!isNaN(iwda)&&!isNaN(iwdaMax)&&iwdaMax>0)?(iwda-iwdaMax)/iwdaMax*100:NaN;
+  if(!isNaN(iwdaDrop)){filled++;const dd=parseFloat(iwdaDrop.toFixed(1));badge($('b-iwda-drop'),dd.toFixed(1)+'%'+(dd>=-3?'':dd>=-8?' ⚡':' BUY'),dd>=-3?'green':dd>=-8?'yellow':'red');} else resetBadge('b-iwda-drop');
+  if(!isNaN(brent)){filled++;badge($('b-brent'),brent+(brent<85?' ✓':brent<100?' ⚠':' ↑'),brent<85?'green':brent<100?'yellow':'red');} else resetBadge('b-brent');
+
+  if(filled<4){
+    $('veredicto-box').style.display='none';
+    $('acciones-box').style.display='none';
+    lastCalc=null;
+    return;
+  }
+  $('veredicto-box').style.display='block';
+  $('acciones-box').style.display='block';
+  const r=diagnostico(pmiMan,pmiSer,paro,inflacion,curva,vix,iwdaDrop);
+  lastCalc={data:d, ciclo:r.ciclo, acciones:r.acciones};
+  $('ver-ciclo').textContent=r.ciclo;
+  $('ver-desc').textContent=r.desc;
+  $('veredicto-box').style.background=r.color;
+  const est=Object.keys(estState).filter(k=>estState[k]&&d[k]!==null);
+  $('ver-est').textContent = est.length ? '⏳ Diagnóstico provisional — incluye datos estimados: '+est.map(k=>LABEL[k]).join(', ') : '';
+  $('acciones-list').innerHTML=r.acciones.map(a=>`<div class="accion"><span class="accion-num">${a.e}</span><span class="accion-text">${a.t}</span></div>`).join('');
+}
+
+function applyEstUI() {
+  document.querySelectorAll('.est-btn').forEach(btn=>{
+    const k=btn.dataset.key, on=!!estState[k];
+    btn.classList.toggle('on',on);
+    const f=FIELDS.find(x=>x.key===k);
+    $(f.id).classList.toggle('est',on);
+  });
+}
+
+function setMode() {
+  const fecha=$('fecha').value;
+  const e=fecha?findEntry(fecha):null;
+  const b=$('mode-banner');
+  if(e){
+    b.className='mode-banner mode-edit';
+    b.textContent='✏️ Editando '+fechaLabel(fecha)+' (ya guardado'+(e.updated?' · última modificación '+new Date(e.updated).toLocaleDateString('es-ES'):'')+'). Al guardar se sobrescribe.';
+    $('save-btn').textContent='💾 Guardar cambios';
+  } else {
+    b.className='mode-banner mode-new';
+    b.textContent='🆕 Mes nuevo'+(fecha?' — '+fechaLabel(fecha):'');
+    $('save-btn').textContent='💾 Guardar en historial';
+  }
+  renderHistory();
+}
+
+function loadMonth(fecha) {
+  const e=findEntry(fecha);
+  const d=(e&&e.data)||{};
+  FIELDS.forEach(f=>{ $(f.id).value = (d[f.key]!==null&&d[f.key]!==undefined) ? d[f.key] : ''; });
+  estState = Object.assign({}, (e&&e.est)||{});
+  applyEstUI();
+  calc();
+  setMode();
+}
+
+function onFechaChange() { updateTiming(); loadMonth($('fecha').value); }
+
+function limpiarFormulario() {
+  FIELDS.forEach(f=>{ $(f.id).value=''; });
+  estState={}; applyEstUI(); calc();
+}
+
+function editarMes(fecha) {
+  closeModal();
+  $('fecha').value=fecha;
+  onFechaChange();
+  $('form-section').scrollIntoView({behavior:'smooth'});
+}
 
 function guardarMes() {
-  const fecha=document.getElementById('fecha').value;
-  if(!fecha||!lastCiclo){showToast('Introduce al menos 4 indicadores antes de guardar.');return;}
+  const fecha=$('fecha').value;
+  if(!fecha||!lastCalc){showToast('Introduce al menos 4 indicadores antes de guardar.');return;}
   const h=getHistorial();
-  const d=lastData;
-  const entrada={fecha,ciclo:lastCiclo,data:{
-    pmiMan:!isNaN(d.pmiMan)?d.pmiMan:null,pmiSer:!isNaN(d.pmiSer)?d.pmiSer:null,
-    paro:!isNaN(d.paro)?d.paro:null,inflacion:!isNaN(d.inflacion)?d.inflacion:null,
-    curva:!isNaN(d.curva)?d.curva:null,vix:!isNaN(d.vix)?d.vix:null,
-    iwda:!isNaN(d.iwda)?d.iwda:null,iwdaMax:!isNaN(d.iwdaMax)?d.iwdaMax:null,
-    iwdaDrop:!isNaN(d.iwdaDrop)?d.iwdaDrop:null,brent:!isNaN(d.brent)?d.brent:null
-  },acciones:lastAcciones};
+  const d=lastCalc.data;
+  const est={};
+  Object.keys(estState).forEach(k=>{ if(estState[k] && d[k]!==null) est[k]=true; });
+  const prev=h.find(x=>x.fecha===fecha);
+  const entrada={fecha, ciclo:lastCalc.ciclo, data:d, est, acciones:lastCalc.acciones,
+                 created: prev&&prev.created ? prev.created : new Date().toISOString(),
+                 updated: new Date().toISOString()};
   const idx=h.findIndex(x=>x.fecha===fecha);
-  if(idx>=0)h[idx]=entrada;else h.unshift(entrada);
+  if(idx>=0)h[idx]=entrada;else h.push(entrada);
   setHistorial(h);
-  renderHistory();
-  showToast('✓ Guardado: '+fecha);
+  setMode();
+  renderPendientes();
+  const n=Object.keys(est).length;
+  showToast((idx>=0?'✓ Actualizado: ':'✓ Guardado: ')+fecha+(n?' · '+n+' estimado'+(n>1?'s':''):''));
 }
 
-// EXPORTAR
+// ---------- exportar / importar ----------
 function exportarHistorial() {
   const h=getHistorial();
   if(!h.length){showToast('No hay datos para exportar.');return;}
-  const json=JSON.stringify(h,null,2);
-  const blob=new Blob([json],{type:'application/json'});
+  const blob=new Blob([JSON.stringify(h,null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');
-  a.href=url;
-  a.download='monitor_macro_historial.json';
-  a.click();
+  a.href=url; a.download='monitor_macro_historial.json'; a.click();
   URL.revokeObjectURL(url);
   showToast('✓ Historial exportado');
 }
 
-// IMPORTAR
 function importarHistorial(event) {
   const file=event.target.files[0];
   if(!file)return;
@@ -386,92 +540,104 @@ function importarHistorial(event) {
   reader.onload=function(e){
     try {
       const imported=JSON.parse(e.target.result);
-      if(!Array.isArray(imported)){showToast('❌ Archivo no válido');return;}
+      if(!Array.isArray(imported)||!imported.every(x=>x&&typeof x.fecha==='string'&&/^\d{4}-\d{2}$/.test(x.fecha))){showToast('❌ Archivo no válido');return;}
       const existing=getHistorial();
-      // Merge: importados tienen prioridad, existing completa los que faltan
-      const merged=[...imported];
-      existing.forEach(entry=>{
-        if(!merged.find(x=>x.fecha===entry.fecha)) merged.push(entry);
-      });
-      merged.sort((a,b)=>b.fecha.localeCompare(a.fecha));
+      const pisa=imported.filter(x=>existing.find(y=>y.fecha===x.fecha)).map(x=>x.fecha);
+      if(pisa.length && !confirm('El archivo sustituirá '+pisa.length+' mes(es) ya guardados ('+pisa.sort().join(', ')+'). ¿Continuar?')) { event.target.value=''; return; }
+      const merged=[...imported.map(x=>Object.assign({est:{}},x))];
+      existing.forEach(entry=>{ if(!merged.find(x=>x.fecha===entry.fecha)) merged.push(entry); });
       setHistorial(merged);
-      renderHistory();
+      loadMonth($('fecha').value);
+      renderPendientes();
       showToast('✓ Importados '+imported.length+' meses');
-    } catch(err) {
-      showToast('❌ Error al leer el archivo');
-    }
+    } catch(err) { showToast('❌ Error al leer el archivo'); }
     event.target.value='';
   };
   reader.readAsText(file);
 }
 
+// ---------- historial ----------
 function renderHistory() {
-  const h=getHistorial();
-  const list=document.getElementById('history-list');
+  const h=getHistorial().sort((a,b)=>b.fecha.localeCompare(a.fecha));
+  const list=$('history-list');
   if(!h.length){list.innerHTML='<p class="empty-history">Sin datos guardados — rellena y pulsa Guardar</p>';return;}
+  const actual=$('fecha').value;
   list.innerHTML=h.map(e=>{
-    const c=cicloColor(e.ciclo);
     const d=e.data||{};
-    const pmiAvg=(d.pmiMan!=null&&d.pmiSer!=null)?((d.pmiMan+d.pmiSer)/2).toFixed(1):d.pmiMan!=null?d.pmiMan:d.pmiSer!=null?d.pmiSer:'—';
+    const r=evaluar(d);
+    const c=cicloColor(r.ciclo);
+    const est=e.est||{};
+    const pmiAvg=(d.pmiMan!=null&&d.pmiSer!=null)?((d.pmiMan+d.pmiSer)/2).toFixed(1):d.pmiMan!=null?d.pmiMan:d.pmiSer!=null?d.pmiSer:null;
+    const chip=(txt,isEst)=>`<span class="metric-chip${isEst?' est':''}">${isEst?'~':''}${txt}</span>`;
     const chips=[
-      pmiAvg!=='—'?`PMI ${pmiAvg}`:'',
-      d.inflacion!=null?`IPC ${d.inflacion}%`:'',
-      d.curva!=null?`Curva ${d.curva>=0?'+':''}${d.curva.toFixed(2)}%`:'',
-      d.vix!=null?`VIX ${d.vix}`:'',
-      d.iwdaDrop!=null?`IWDA ${d.iwdaDrop.toFixed(1)}%`:'',
-    ].filter(Boolean).map(x=>`<span class="metric-chip">${x}</span>`).join('');
-    return `<div class="history-card" onclick="openModal('${e.fecha}')">
-      <button class="history-card-del" onclick="event.stopPropagation();eliminar('${e.fecha}')">✕</button>
+      pmiAvg!==null?chip('PMI '+pmiAvg, est.pmiMan||est.pmiSer):'',
+      d.inflacion!=null?chip('IPC '+d.inflacion+'%', est.inflacion):'',
+      d.curva!=null?chip('Curva '+(d.curva>=0?'+':'')+Number(d.curva).toFixed(2)+'%', est.curva):'',
+      d.vix!=null?chip('VIX '+d.vix, est.vix):'',
+      !isNaN(r.iwdaDrop)?chip('IWDA '+r.iwdaDrop.toFixed(1)+'%', est.iwda||est.iwdaMax):'',
+    ].filter(Boolean).join('');
+    const nEst=estKeys(e).length;
+    return `<div class="history-card${e.fecha===actual?' active':''}" onclick="openModal('${e.fecha}')">
+      <button class="history-card-del" title="Eliminar" onclick="event.stopPropagation();eliminar('${e.fecha}')">✕</button>
       <div class="history-card-header">
         <span class="history-fecha">${e.fecha}</span>
-        <span class="ciclo-pill" style="background:${c.bg};color:${c.color};">${e.ciclo}</span>
+        <span class="ciclo-pill" style="background:${c.bg};color:${c.color};">${r.ciclo}</span>
+        ${nEst?`<span class="est-pill">⏳ ${nEst} estimado${nEst>1?'s':''}</span>`:''}
       </div>
       <div class="history-metrics">${chips}</div>
     </div>`;
   }).join('');
 }
 
+function renderPendientes() {
+  const h=getHistorial().filter(e=>estKeys(e).length).sort((a,b)=>b.fecha.localeCompare(a.fecha));
+  const box=$('pend-box');
+  if(!h.length){box.style.display='none';return;}
+  box.style.display='block';
+  $('pend-list').innerHTML=h.map(e=>`<div class="pend-item" onclick="editarMes('${e.fecha}')">${e.fecha} → ${estKeys(e).map(k=>LABEL[k]||k).join(', ')} ✏️</div>`).join('');
+}
+
 function openModal(fecha) {
-  const h=getHistorial();
-  const e=h.find(x=>x.fecha===fecha);
+  const e=findEntry(fecha);
   if(!e)return;
-  const d=e.data||{};
-  const c=cicloColor(e.ciclo);
-  document.getElementById('modal-fecha').textContent=fecha;
-  const pill=document.getElementById('modal-ciclo-pill');
-  pill.textContent=e.ciclo;pill.style.background=c.bg;pill.style.color=c.color;
-  const items=[
-    {label:'PMI Manufacturero',val:d.pmiMan!=null?d.pmiMan:'—'},
-    {label:'PMI Servicios',val:d.pmiSer!=null?d.pmiSer:'—'},
-    {label:'Paro EEUU',val:d.paro!=null?d.paro+'%':'—'},
-    {label:'Inflación IPC',val:d.inflacion!=null?d.inflacion+'%':'—'},
-    {label:'Curva 10Y−2Y',val:d.curva!=null?(d.curva>=0?'+':'')+d.curva.toFixed(2)+'%':'—'},
-    {label:'VIX',val:d.vix!=null?d.vix:'—'},
-    {label:'IWDA precio',val:d.iwda!=null?d.iwda.toFixed(2)+'€':'—'},
-    {label:'IWDA vs máx. 52s',val:d.iwdaDrop!=null?d.iwdaDrop.toFixed(1)+'%':'—'},
-    {label:'Brent',val:d.brent!=null?d.brent+' USD':'—'},
-  ];
-  document.getElementById('modal-grid').innerHTML=items.map(i=>`<div class="modal-item"><div class="modal-item-label">${i.label}</div><div class="modal-item-value">${i.val}</div></div>`).join('');
-  const acciones=e.acciones||[];
-  document.getElementById('modal-acciones').innerHTML=acciones.map(a=>`<div class="modal-accion"><span style="min-width:24px;">${a.e}</span><span>${a.t}</span></div>`).join('');
-  document.getElementById('modal-overlay').classList.add('open');
+  const d=e.data||{}, est=e.est||{};
+  const r=evaluar(d);
+  const c=cicloColor(r.ciclo);
+  $('modal-fecha').textContent=fechaLabel(fecha);
+  const pill=$('modal-ciclo-pill');
+  pill.textContent=r.ciclo+(estKeys(e).length?' (provisional)':'');pill.style.background=c.bg;pill.style.color=c.color;
+  const items=FIELDS.filter(f=>f.key!=='iwdaMax').map(f=>({label:f.label, val:d[f.key]!=null?f.fmt(d[f.key]):'—', est:!!est[f.key]}));
+  items.push({label:'IWDA vs máx. 52s', val:!isNaN(r.iwdaDrop)?r.iwdaDrop.toFixed(1)+'%':'—', est:!!(est.iwda||est.iwdaMax)});
+  $('modal-grid').innerHTML=items.map(i=>`<div class="modal-item${i.est?' est':''}"><div class="modal-item-label">${i.label}${i.est?' · estimado':''}</div><div class="modal-item-value">${i.est?'~':''}${escapeHtml(i.val)}</div></div>`).join('');
+  $('modal-acciones').innerHTML=r.acciones.map(a=>`<div class="modal-accion"><span style="min-width:24px;">${a.e}</span><span>${a.t}</span></div>`).join('');
+  $('modal-meta').textContent=e.updated?'Última modificación: '+new Date(e.updated).toLocaleString('es-ES'):'';
+  $('modal-edit').onclick=()=>editarMes(fecha);
+  $('modal-overlay').classList.add('open');
 }
 
 function closeModal(e) {
-  if(!e||e.target===document.getElementById('modal-overlay')){
-    document.getElementById('modal-overlay').classList.remove('open');
-  }
+  if(!e||e.target===$('modal-overlay')) $('modal-overlay').classList.remove('open');
 }
 
 function eliminar(fecha) {
   if(!confirm('¿Eliminar '+fecha+'?'))return;
-  const h=getHistorial().filter(x=>x.fecha!==fecha);
-  setHistorial(h);
-  renderHistory();
+  setHistorial(getHistorial().filter(x=>x.fecha!==fecha));
+  if($('fecha').value===fecha) setMode(); else renderHistory();
+  renderPendientes();
   showToast('Eliminado: '+fecha);
 }
 
-renderHistory();
+// ---------- arranque ----------
+document.querySelectorAll('.est-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{ const k=btn.dataset.key; estState[k]=!estState[k]; applyEstUI(); calc(); });
+});
+const today = new Date();
+const def = new Date(today.getFullYear(), today.getMonth() - 1, 1);
+$('fecha').value = def.getFullYear()+'-'+String(def.getMonth()+1).padStart(2,'0');
+$('fecha').addEventListener('change', onFechaChange);
+updateTiming();
+loadMonth($('fecha').value);
+renderPendientes();
 </script>
 </body>
 </html>
